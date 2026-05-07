@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshHarvest | Cart</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-glow"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Fresh<span>Harvest</span></div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search fruits..." class="search-input" />
+      <button id="searchBtn" class="search-btn">🔍</button>
+    </div>
+    <ul class="nav-links">
+      <li><a href="./home.html">Home</a></li>
+      <li><a href="./about.html">About Us</a></li>
+      <li><a href="./services.html">Services</a></li>
+      <li><a href="./contact.html">Contact Us</a></li>
+      <li><a href="./reviews.html">Reviews</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="cart-icon-btn" href="./cart.html" style="display:flex;align-items:center;gap:0.55rem;">
+        🛒 <span id="cartCount" class="cart-count">0</span>
+      </a>
+      <button id="authBtn" class="btn btn-secondary">Login</button>
+    </div>
+  </nav>
+
+  <header class="hero" style="min-height:35vh; padding-top:4rem;">
+    <div class="hero-content">
+      <span class="hero-label">Your Shopping Cart</span>
+      <h1>Review items before checkout.</h1>
+      <p>Cart is saved automatically in your browser.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./home.html">Continue Shopping</a>
+        <button class="btn btn-secondary" id="checkoutBtn">Checkout (Demo)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="products" style="padding-top:2rem;">
+    <div class="section-heading">
+      <span>Cart Items</span>
+      <h2>Your Basket</h2>
+    </div>
+
+    <div id="cartItems" class="product-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));"></div>
+
+    <div style="margin-top:2rem; text-align:center;">
+      <div style="font-size:1.4rem; font-weight:800; margin-bottom:1rem;">Total: <span id="cartTotal">₹0</span></div>
+      <button class="btn btn-primary" id="placeOrderBtn">Place Order</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>FreshHarvest</h4>
+        <p>Premium fruit merchant with quality guarantee and fast delivery.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="./home.html">Home</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./reviews.html">Reviews</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Email: sales@freshharvest.com</p>
+        <p>Phone: +91 9876543210</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 FreshHarvest. All rights reserved.</p>
+  </footer>
+
+  <script>
+
+    (function () {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const user = JSON.parse(localStorage.getItem('user')) || null;
+
+      const cartItemsEl = document.getElementById('cartItems');
+      const cartCountNav = document.getElementById('cartCount');
+      const cartTotalEl = document.getElementById('cartTotal');
+      const placeOrderBtn = document.getElementById('placeOrderBtn');
+
+      const products = [
+        { id: 1, name: "Alphonso Mangoes", price: 280, emoji: "🥭", category: "tropical", desc: "Rich, juicy, 100% premium harvest" },
+        { id: 2, name: "Papaya", price: 80, emoji: "🧡", category: "tropical", desc: "Sweet, refreshing tropical delight" },
+        { id: 3, name: "Pineapple", price: 120, emoji: "🍍", category: "tropical", desc: "Golden, juicy, perfect ripeness" },
+        { id: 4, name: "Dragon Fruit", price: 250, emoji: "🐉", category: "tropical", desc: "Exotic, vibrant, nutrient-rich" },
+        { id: 5, name: "Oranges", price: 120, emoji: "🍊", category: "citrus", desc: "Fresh, sweet, vitamin C loaded" },
+        { id: 6, name: "Lemons", price: 80, emoji: "🍋", category: "citrus", desc: "Zesty, tangy, perfect acidity" },
+        { id: 7, name: "Watermelon", price: 40, emoji: "🍉", category: "citrus", desc: "Refreshing, hydrating, summer favorite" },
+        { id: 8, name: "Strawberries", price: 280, emoji: "🍓", category: "berries", desc: "Fresh, sweet, antioxidant powerhouse" },
+        { id: 9, name: "Grapes", price: 160, emoji: "🍇", category: "berries", desc: "Plump, juicy, seedless clusters" },
+        { id: 10, name: "Blueberries", price: 320, emoji: "🫐", category: "berries", desc: "Small, mighty, superfood status" },
+        { id: 11, name: "Organic Apples", price: 180, emoji: "🍎", category: "other", desc: "Crisp, sweet, orchard-perfect" },
+        { id: 12, name: "Bananas", price: 60, emoji: "🍌", category: "other", desc: "Golden ripe, energy-packed" },
+        { id: 13, name: "Pomegranate", price: 300, emoji: "🔴", category: "other", desc: "Jeweled seeds, antioxidant rich" },
+        { id: 14, name: "Coconut", price: 80, emoji: "🥥", category: "other", desc: "Fresh, creamy, tropical classic" },
+      ];
+
+      function getProduct(id) {
+        return products.find((p) => p.id === id);
+      }
+
+      function computeTotal() {
+        return cart.reduce((sum, it) => sum + (it.price * (it.qty || 0)), 0);
+      }
+
+      function render() {
+        const total = computeTotal();
+        if (cartCountNav) cartCountNav.textContent = String(cart.length);
+        if (cartTotalEl) cartTotalEl.textContent = `₹${total}`;
+
+        if (!cartItemsEl) return;
+        if (cart.length === 0) {
+          cartItemsEl.innerHTML = `
+            <div style="grid-column:1/-1; text-align:center; color:#777; padding:2rem; background:rgba(255,255,255,0.7); border-radius:18px;">
+              Your cart is empty.
+              <div style="margin-top:1rem;">
+                <a class="btn btn-primary" href="./home.html">Shop Fruits</a>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        cartItemsEl.innerHTML = cart
+          .map((item) => {
+            const prod = getProduct(item.id) || item;
+            const qty = item.qty || 1;
+            return `
+              <div class="product-card" style="padding:1.6rem 1.6rem;">
+                <div class="product-category">${prod.category || 'fruit'}</div>
+                <div class="img-placeholder" style="font-size:3.5rem; margin-bottom:0.6rem;">${prod.emoji || ''}</div>
+                <h3 style="font-size:1.5rem;">${prod.name}</h3>
+                <p>${prod.desc || ''}</p>
+                <div class="product-price" style="margin-bottom:0.8rem;">₹${prod.price}/kg</div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:0.5rem 0;">
+                  <button class="btn btn-secondary" type="button" onclick="window.__cartAdjust(${item.id}, -1)" style="width:44px; padding:0.6rem 0;">-</button>
+                  <div style="font-weight:800; font-size:1.1rem;">Qty: ${qty}</div>
+                  <button class="btn btn-secondary" type="button" onclick="window.__cartAdjust(${item.id}, 1)" style="width:44px; padding:0.6rem 0;">+</button>
+                </div>
+
+                <button class="btn btn-secondary" type="button" onclick="window.__cartRemove(${item.id})" style="width:100%; margin-top:0.7rem;">Remove</button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      window.__cartAdjust = function (id, change) {
+        let c = JSON.parse(localStorage.getItem('cart')) || [];
+        const it = c.find((x) => x.id === id);
+        if (!it) return;
+        it.qty = (it.qty || 1) + change;
+        if (it.qty <= 0) c = c.filter((x) => x.id !== id);
+        localStorage.setItem('cart', JSON.stringify(c));
+        location.reload();
+      };
+
+      window.__cartRemove = function (id) {
+        let c = JSON.parse(localStorage.getItem('cart')) || [];
+        c = c.filter((x) => x.id !== id);
+        localStorage.setItem('cart', JSON.stringify(c));
+        location.reload();
+      };
+
+      placeOrderBtn?.addEventListener('click', () => {
+        if (!user) {
+          alert('Please login to place an order');
+          window.location.href = './login.html';
+          return;
+        }
+        const currentCart = JSON.parse(localStorage.getItem('cart')) || [];
+        if (currentCart.length === 0) {
+          alert('Your cart is empty');
+          return;
+        }
+        const total = currentCart.reduce((sum, it) => sum + (it.price * (it.qty || 0)), 0);
+        alert(`Order placed successfully! Total: ₹${total}\nWe will contact ${user.email} to confirm delivery.`);
+        localStorage.setItem('cart', JSON.stringify([]));
+        window.location.href = './home.html';
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
+

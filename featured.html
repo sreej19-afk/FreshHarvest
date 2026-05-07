@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshHarvest | Featured Products</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-glow"></div>
+
+  <nav class="navbar">
+    <div class="logo">Fresh<span>Harvest</span></div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search fruits..." class="search-input" />
+      <button id="searchBtn" class="search-btn">🔍</button>
+    </div>
+    <ul class="nav-links">
+      <li><a href="./home.html">Home</a></li>
+      <li><a href="./about.html">About & Services</a></li>
+      <li><a href="./featured.html">Featured</a></li>
+      <li><a href="./contact.html">Contact Us</a></li>
+      <li><a href="./reviews.html">Reviews</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="cart-icon-btn" href="./cart.html" style="display:flex;align-items:center;gap:0.55rem;">
+        🛒 <span id="cartCount" class="cart-count">0</span>
+      </a>
+      <button id="authBtn" class="btn btn-secondary">Login</button>
+    </div>
+  </nav>
+
+  <header class="hero" style="min-height:35vh; padding-top:4rem;">
+    <div class="hero-content">
+      <span class="hero-label">Featured Collection</span>
+      <h1 style="color: #111;">Colorful fruit legends with blockbuster taste.</h1>
+      <p class="hero-subtitle" style="color: #333;">Shop our top fresh picks, hand-selected for premium aroma, texture, and color.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./home.html">Back to Home</a>
+        <a class="btn btn-secondary" href="./about.html">About & Services</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-image">
+        <img src="./fruits-illustration.svg" alt="Featured fruit illustration" />
+      </div>
+    </div>
+  </header>
+
+  <section class="featured-gallery">
+    <div class="gallery-card gallery-main">
+      <img src="./fruits-illustration.svg" alt="Fruit illustration artwork" />
+    </div>
+    <div class="gallery-card gallery-secondary">
+      <img src="fruits.jpg" alt="Fresh fruit selection" />
+    </div>
+  </section>
+
+  <section class="products" id="shop">
+    <div class="section-heading">
+      <span>Featured Products</span>
+      <h2 style="color: #111;">Fruits That Steal the Scene</h2>
+    </div>
+
+    <div class="filter-bar" aria-label="Product filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="tropical">Tropical</button>
+      <button class="filter-btn" data-filter="citrus">Citrus</button>
+      <button class="filter-btn" data-filter="berries">Berries</button>
+      <button class="filter-btn" data-filter="other">Other</button>
+    </div>
+
+    <div id="productGrid" class="product-grid"></div>
+  </section>
+
+  <section class="featured-showcase">
+    <div class="section-heading">
+      <span>Top Picks</span>
+      <h2 style="color: #111;">This month's most loved fruit treasures</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card gradient-1">
+        <div>
+          <div class="pill">Best Seller</div>
+          <h3 style="color: #111;">Mango Fiesta</h3>
+          <p style="color: #333;">Soft, juicy Alphonso and Kesar mangoes with sweet, tropical fragrance.</p>
+        </div>
+        <div class="product-price">₹249 / kg</div>
+      </div>
+      <div class="feature-card gradient-2">
+        <div>
+          <div class="pill">Seasonal</div>
+          <h3 style="color: #111;">Sunburst Citrus</h3>
+          <p style="color: #333;">Bright oranges and lemons for fresh juice, zest, and sunny flavor.</p>
+        </div>
+        <div class="product-price">₹189 / kg</div>
+      </div>
+      <div class="feature-card gradient-3">
+        <div>
+          <div class="pill">Limited</div>
+          <h3 style="color: #111;">Berry Medley</h3>
+          <p style="color: #333;">Strawberries, blueberries, and raspberries packed in sweet, premium clusters.</p>
+        </div>
+        <div class="product-price">₹299 / pack</div>
+      </div>
+      <div class="feature-card gradient-4">
+        <div>
+          <div class="pill">Top Pick</div>
+          <h3 style="color: #111;">Crunchy Classics</h3>
+          <p style="color: #333;">Fresh apples, pears, and pears selected for crisp texture and everyday goodness.</p>
+        </div>
+        <div class="product-price">₹159 / kg</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wholesale">
+    <div class="section-heading">
+      <span>Wholesale Pricing</span>
+      <h2 style="color: #111;">Smart pricing for businesses, shops, and bulk buyers</h2>
+    </div>
+    <div class="wholesale-grid">
+      <div class="wholesale-card">
+        <span class="discount">Starter Pack</span>
+        <h3 style="color: #111;">Small Business Bundle</h3>
+        <p style="color: #333;">Ideal for cafes, juice bars, and local stores. Choose fresh fruit packs with volume discounts from 20kg+</p>
+        <p style="color: #111;"><strong>Starting at ₹149 / kg</strong></p>
+      </div>
+      <div class="wholesale-card">
+        <span class="discount">Popular</span>
+        <h3 style="color: #111;">Market Supply Plan</h3>
+        <p style="color: #333;">Designed for retailers and wholesalers needing steady weekly shipments of premium fruit ranges.</p>
+        <p style="color: #111;"><strong>Starting at ₹129 / kg</strong></p>
+      </div>
+      <div class="wholesale-card">
+        <span class="discount">Premium</span>
+        <h3 style="color: #111;">Restaurant & Catering</h3>
+        <p style="color: #333;">Choose our curated premium selection for chefs, event planners, and hospitality partners.</p>
+        <p style="color: #111;"><strong>Starting at ₹119 / kg</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-cta">
+    <div class="cta-card">
+      <div>
+        <span class="pill">Season special</span>
+        <h2 style="color: #111;">Harvest your favorites before they're gone</h2>
+        <p style="color: #333;">Order now for premium packing and delivery that keeps every bite fresh.</p>
+      </div>
+      <a href="./contact.html" class="btn btn-primary">Order Featured</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>FreshHarvest</h4>
+        <p>Premium fruit merchant with quality guarantee and fast delivery.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="./home.html">Home</a></li>
+          <li><a href="./about.html">About & Services</a></li>
+          <li><a href="./featured.html">Featured</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Email: sales@freshharvest.com</p>
+        <p>Phone: +91 9876543210</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 FreshHarvest. All rights reserved.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

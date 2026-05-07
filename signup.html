@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshHarvest | Sign Up</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-glow"></div>
+
+  <nav class="navbar">
+    <div class="logo">Fresh<span>Harvest</span></div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search fruits..." class="search-input" />
+      <button id="searchBtn" class="search-btn">🔍</button>
+    </div>
+    <ul class="nav-links">
+      <li><a href="./home.html">Home</a></li>
+      <li><a href="./about.html">About Us</a></li>
+      <li><a href="./services.html">Services</a></li>
+      <li><a href="./contact.html">Contact Us</a></li>
+      <li><a href="./reviews.html">Reviews</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="cart-icon-btn" href="./cart.html" style="display:flex;align-items:center;gap:0.55rem;">
+        🛒 <span id="cartCount" class="cart-count">0</span>
+      </a>
+      <button id="authBtn" class="btn btn-secondary" onclick="window.location.href='./login.html'">Login</button>
+    </div>
+  </nav>
+
+  <header class="hero" style="min-height:55vh; padding-top:4rem;">
+    <div class="hero-content">
+      <span class="hero-label">Sign Up</span>
+      <h1>Create your account</h1>
+      <p>Join FreshHarvest and manage your profile & orders.</p>
+    </div>
+  </header>
+
+  <section class="contact" style="padding-top:0;">
+    <form id="signupPageForm" class="contact-form" style="max-width:520px;">
+      <input type="text" name="name" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit" class="btn btn-primary">Create Account</button>
+      <div style="text-align:center; margin-top:0.5rem;">
+        <a class="btn btn-secondary" href="./login.html">Already have an account?</a>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>FreshHarvest</h4>
+        <p>Premium fruit merchant with quality guarantee and fast delivery.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="./home.html">Home</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Email: sales@freshharvest.com</p>
+        <p>Phone: +91 9876543210</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 FreshHarvest. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('signupPageForm');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name'));
+      const email = String(data.get('email'));
+      const user = { name, email };
+      localStorage.setItem('user', JSON.stringify(user));
+      window.location.href = './profile.html';
+    });
+  </script>
+</body>
+</html>
+

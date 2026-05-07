@@ -1,0 +1,37 @@
+<svg width="900" height="600" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Colorful fresh fruit illustration">
+  <defs>
+    <linearGradient id="orangeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd27d"/>
+      <stop offset="100%" stop-color="#ff7d63"/>
+    </linearGradient>
+    <linearGradient id="berryGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c16cff"/>
+      <stop offset="100%" stop-color="#ff5ea2"/>
+    </linearGradient>
+    <linearGradient id="limeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#92f26c"/>
+      <stop offset="100%" stop-color="#2da34a"/>
+    </linearGradient>
+    <linearGradient id="backgroundGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff7e6"/>
+      <stop offset="100%" stop-color="#fdf2ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#backgroundGlow)" rx="40"/>
+  <circle cx="230" cy="240" r="140" fill="url(#orangeGlow)" opacity="0.95"/>
+  <circle cx="560" cy="200" r="120" fill="url(#berryGlow)" opacity="0.95"/>
+  <circle cx="450" cy="390" r="100" fill="url(#limeGlow)" opacity="0.95"/>
+  <circle cx="240" cy="410" r="75" fill="#ffdb8a"/>
+  <path d="M180 210c34-60 116-72 171-28 20 16 27 48 12 68-24 31-102 28-155-19-10-9-12-22-9-21z" fill="#f26f5d" opacity="0.95"/>
+  <path d="M515 90c-40 12-68 48-56 88 10 31 44 54 79 56 50 2 88-40 82-86-4-31-30-55-65-58-10-1-18 0-20 0z" fill="#ffca3a" opacity="0.95"/>
+  <path d="M445 360c20-30 62-28 86-10 24 18 32 56 22 82-12 34-45 53-82 44-35-8-58-41-56-78 0-7 2-15 5-20z" fill="#54d9a2" opacity="0.95"/>
+  <ellipse cx="285" cy="150" rx="35" ry="52" fill="#4a823a"/>
+  <ellipse cx="470" cy="115" rx="24" ry="42" fill="#2f6d31"/>
+  <ellipse cx="550" cy="235" rx="22" ry="38" fill="#2f6d31"/>
+  <ellipse cx="440" cy="420" rx="18" ry="30" fill="#296a42"/>
+  <circle cx="340" cy="225" r="16" fill="#fff" opacity="0.8"/>
+  <circle cx="500" cy="180" r="16" fill="#fff" opacity="0.8"/>
+  <circle cx="470" cy="375" r="14" fill="#fff" opacity="0.8"/>
+  <text x="60" y="530" font-family="Segoe UI, sans-serif" font-weight="700" font-size="42" fill="#3e2e1f">Fruit harmony</text>
+  <text x="60" y="580" font-family="Segoe UI, sans-serif" font-size="20" fill="#6b5848">Bright, fresh, and ready to taste.</text>
+</svg>
